@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>دمج الحيوانات | سوق الفاتحون</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============================================================
+           دمج الحيوانات – Dark Fantasy Theme مع خلفية الصورة + بانر متحرك
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            /* ===== الصورة الخلفية للصفحة ===== */
+            background: linear-gradient(rgba(5, 5, 20, 0.85), rgba(5, 5, 20, 0.92)), 
+                        url('assets/animal-merge-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-color: #07070f;
+            color: #e0e0e0;
+            font-family: 'Cairo', 'Tahoma', 'Arial', system-ui, sans-serif;
+            direction: rtl;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* ========== الهيدر الثابت مثل باقي الصفحات ========== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: rgba(5, 5, 15, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffcf7a, #f5a623);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+        nav a:hover {
+            color: #ffcf7a;
+            text-shadow: 0 0 5px rgba(255,207,122,0.5);
+        }
+        .back-home-btn {
+            background: linear-gradient(95deg, #d4af37, #b8860b);
+            color: #0a0c10;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 14px;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212,175,55,0.4);
+        }
+        .cart-count {
+            background: #d4af37;
+            color: #0a0a1a;
+            border-radius: 50%;
+            padding: 0px 7px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .glow {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 20%, rgba(212,175,55,0.08), transparent 70%);
+            z-index: -1;
+        }
+
+        /* ========== البانر الجمالي المتحرك ========== */
+        .hero-banner {
+            padding: 150px 7% 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0,0,0,0.75), rgba(10,10,30,0.92)),
+                        url('assets/animal-merge-banner.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+        }
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 140%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, rgba(0,0,0,0) 70%);
+            animation: shimmerFloat 12s infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes shimmerFloat {
+            0% { transform: translate(0%, 0%) rotate(0deg); opacity: 0.4; }
+            100% { transform: translate(5%, 5%) rotate(5deg); opacity: 0.9; }
+        }
+        .hero-text-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .main-headline {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #FFE6B0, #D4AF37, #F9D976, #C59B27);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 5s ease infinite, glowPulse 2.5s infinite alternate;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes glowPulse {
+            0% { filter: drop-shadow(0 0 3px rgba(212,175,55,0.4)); }
+            100% { filter: drop-shadow(0 0 20px rgba(212,175,55,0.7)); }
+        }
+        .dynamic-tagline {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin: 12px 0 20px;
+            display: inline-block;
+            backdrop-filter: blur(6px);
+            background: rgba(0,0,0,0.3);
+            padding: 8px 28px;
+            border-radius: 80px;
+            border: 1px solid rgba(212,175,55,0.5);
+        }
+        .rotating-icons {
+            display: inline-block;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+        .rotating-icons i {
+            font-size: 1.6rem;
+            margin: 0 5px;
+            animation: iconFloat 2.2s ease-in-out infinite;
+            display: inline-block;
+            color: #ffcf7a;
+        }
+        .rotating-icons i:nth-child(2) { animation-delay: 0.3s; }
+        .rotating-icons i:nth-child(3) { animation-delay: 0.6s; }
+        .rotating-icons i:nth-child(4) { animation-delay: 0.9s; }
+        @keyframes iconFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .typewriter-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(120deg, #ffefb9, #ffcf7a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            border-left: 2px solid #ffcf7a;
+            border-right: 2px solid #ffcf7a;
+            padding: 0 16px;
+            animation: borderPulse 1.2s infinite;
+        }
+        @keyframes borderPulse {
+            0% { border-color: #ffcf7a; opacity: 0.6; }
+            100% { border-color: #f5a623; opacity: 1; }
+        }
+        .sub-text {
+            font-size: 1.1rem;
+            margin: 8px 0 8px;
+            font-weight: 300;
+            text-shadow: 0 2px 5px black;
+        }
+        .discount-badge {
+            margin-top: 20px;
+            background: rgba(212,175,55,0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 22px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            font-size: 1rem;
+            font-weight: bold;
+            border: 1px solid rgba(212,175,55,0.7);
+            animation: subtleScale 2s infinite alternate;
+        }
+        @keyframes subtleScale {
+            0% { transform: scale(1); box-shadow: 0 0 5px rgba(212,175,55,0.3);}
+            100% { transform: scale(1.02); box-shadow: 0 0 15px rgba(212,175,55,0.5);}
+        }
+
+        /* ========== محتوى اللعبة ========== */
+        #app {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: 30px 12px 50px;
+            min-height: 100vh;
+            background: transparent;
+        }
+
+        /* AI Panel */
+        .ai-panel {
+            background: rgba(20,20,40,0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,190,100,0.25);
+            border-radius: 20px;
+            padding: 15px 20px;
+            width: min(420px, calc(100vw - 24px));
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+        .ai-oracle-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: #b8901e;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .ai-body {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            direction: ltr;
+        }
+        .ai-details {
+            flex: 1;
+            direction: rtl;
+            text-align: right;
+        }
+        .ai-arrow-box {
+            min-width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            border: 2px solid #b8901e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            background: #0a0a20;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+        .ai-arrow-box.has-result {
+            border-color: #ffcf7a;
+            box-shadow: 0 0 12px rgba(212,175,55,0.4);
+        }
+        .ai-status {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-bottom: 6px;
+        }
+        .confidence-track {
+            width: 100%;
+            height: 6px;
+            background: #1a1a35;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+        .confidence-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #b71c1c, #f9a825, #2e7d32);
+            transition: width 0.5s ease;
+        }
+        .confidence-label {
+            font-size: 0.72rem;
+            color: #aaa;
+        }
+
+        /* Board */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            width: min(400px, calc(100vw - 24px));
+            aspect-ratio: 1;
+            background: rgba(13,13,31,0.9);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255,190,100,0.3);
+            border-radius: 20px;
+            padding: 10px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+            direction: ltr;
+        }
+        .tile {
+            position: relative;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.12s, box-shadow 0.2s;
+            user-select: none;
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+        .tile:active { transform: scale(0.93); }
+        .tile-img {
+            width: 65%;
+            height: 65%;
+            object-fit: contain;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+        }
+        .tile-num {
+            position: absolute;
+            bottom: 5%;
+            right: 5%;
+            font-size: clamp(8px, 2vw, 12px);
+            font-weight: 800;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 6px;
+            padding: 1px 5px;
+        }
+        .tile[data-level="0"] {
+            background: rgba(18,18,42,0.8);
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+        .tile[data-level="0"] .tile-img,
+        .tile[data-level="0"] .tile-num { display: none; }
+        .tile[data-level="1"] { background: radial-gradient(circle at 38% 38%, #81c784, #2e7d32); box-shadow: 0 0 12px #2e7d32; }
+        .tile[data-level="2"] { background: radial-gradient(circle at 38% 38%, #80deea, #006064); }
+        .tile[data-level="3"] { background: radial-gradient(circle at 38% 38%, #90caf9, #1565c0); }
+        .tile[data-level="4"] { background: radial-gradient(circle at 38% 38%, #9fa8da, #283593); }
+        .tile[data-level="5"] { background: radial-gradient(circle at 38% 38%, #ce93d8, #6a1b9a); }
+        .tile[data-level="6"] { background: radial-gradient(circle at 38% 38%, #b39ddb, #4527a0); }
+        .tile[data-level="7"] { background: radial-gradient(circle at 38% 38%, #ffd54f, #e65100); }
+        .tile[data-level="8"] { background: radial-gradient(circle at 38% 38%, #ff8a65, #bf360c); }
+        .tile[data-level="9"] { background: radial-gradient(circle at 38% 38%, #ef9a9a, #b71c1c); }
+        .tile[data-level="10"]{ background: radial-gradient(circle at 38% 38%, #f48fb1, #880e4f); }
+        .tile[data-level="11"]{
+            background: radial-gradient(circle at 38% 38%, #fff9c4, #f9a825);
+            box-shadow: 0 0 24px #ffd700;
+            animation: spiritAscend 0.6s ease-out;
+        }
+        @keyframes spiritAscend {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        .tile.spawn-target {
+            animation: spawnPulse 0.9s ease-in-out infinite;
+        }
+        @keyframes spawnPulse {
+            0%,100% { box-shadow: 0 0 8px rgba(255,255,255,.25); transform: scale(1); }
+            50% { box-shadow: 0 0 22px rgba(255,255,255,.6); transform: scale(1.07); }
+        }
+        .tile.edit-highlight {
+            outline: 2px solid #ffcf7a;
+            outline-offset: 2px;
+        }
+        .mode-bar {
+            font-size: 0.85rem;
+            color: #ffcf7a;
+            min-height: 1.2em;
+            text-align: center;
+            background: rgba(0,0,0,0.4);
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        /* D-Pad */
+        .dpad {
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            grid-template-rows: repeat(3, 60px);
+            gap: 8px;
+            direction: ltr;
+            background: rgba(13,13,31,0.7);
+            backdrop-filter: blur(5px);
+            padding: 12px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,190,100,0.2);
+        }
+        .dpad-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b8901e;
+            font-size: 1.2rem;
+        }
+        .dir-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            border: 2px solid #b8901e;
+            background: rgba(13,13,31,0.9);
+            color: #e0e0e0;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dir-btn:hover {
+            border-color: #ffcf7a;
+            background: #1a1a35;
+            box-shadow: 0 0 10px rgba(212,175,55,0.4);
+        }
+        .dir-btn:active { transform: scale(0.9); }
+        .dir-btn.suggested {
+            border-color: #ffcf7a;
+            box-shadow: 0 0 14px #ffcf7a;
+            background: #1f1f40;
+            animation: btnPulse 1.2s infinite;
+        }
+        @keyframes btnPulse {
+            0%,100% { box-shadow: 0 0 10px #ffcf7a; }
+            50% { box-shadow: 0 0 20px #ffcf7a; }
+        }
+
+        /* Toolbar */
+        .tool-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: min(420px, calc(100vw - 24px));
+            direction: ltr;
+        }
+        .tool-btn {
+            flex: 1 1 85px;
+            max-width: 120px;
+            padding: 10px 8px;
+            border-radius: 12px;
+            border: 1px solid #b8901e;
+            background: rgba(13,13,31,0.85);
+            backdrop-filter: blur(5px);
+            color: #aaa;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'Cairo', sans-serif;
+        }
+        .tool-btn:hover {
+            border-color: #ffcf7a;
+            color: #ffcf7a;
+            background: #1a1a35;
+        }
+        .tool-btn:active { transform: scale(0.96); }
+        .tool-btn.active {
+            border-color: #ffcf7a;
+            color: #ffcf7a;
+            background: #1a1a35;
+            box-shadow: 0 0 10px rgba(212,175,55,0.3);
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(6px);
+        }
+        .modal-overlay.hidden { display: none; }
+        .modal-box {
+            background: rgba(20,20,40,0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffcf7a;
+            border-radius: 24px;
+            padding: 28px 24px;
+            width: min(360px, calc(100vw - 40px));
+            text-align: center;
+        }
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ffcf7a;
+            margin-bottom: 8px;
+        }
+        .modal-hint {
+            font-size: 0.75rem;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+        .level-picker {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+            direction: ltr;
+        }
+        .level-btn {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            transition: transform 0.12s;
+            color: #fff;
+            font-weight: 700;
+            padding: 5px;
+            background: radial-gradient(circle at 38% 38%, #444, #222);
+        }
+        .level-btn:hover { transform: scale(1.1); }
+        .level-btn .lbnum { font-size: 0.7rem; opacity: 0.85; }
+        .level-btn img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+        .level-btn[data-level="0"] {
+            background: rgba(18,18,42,0.8);
+            border: 1px dashed rgba(255,255,255,.2);
+            color: #aaa;
+            font-size: 1.2rem;
+        }
+        .modal-cancel {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #b8901e;
+            background: transparent;
+            color: #aaa;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Cairo', sans-serif;
+        }
+        .modal-cancel:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .merge-banner {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            pointer-events: none;
+        }
+        .merge-banner.hidden { display: none; }
+        .merge-glow-ring {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 4px solid #ffcf7a;
+            box-shadow: 0 0 60px #ffcf7a;
+            animation: ringExpand 1.8s forwards;
+        }
+        @keyframes ringExpand {
+            0% { transform: scale(0); opacity: 0.9; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        .merge-title {
+            font-size: clamp(1.3rem, 6vw, 2rem);
+            font-weight: 900;
+            color: #ffcf7a;
+            text-shadow: 0 0 20px #ffcf7a;
+            animation: textBurst 1.8s forwards;
+            z-index: 1;
+        }
+        .merge-sub {
+            font-size: 0.9rem;
+            color: #fff;
+            animation: textBurst 1.8s forwards;
+            z-index: 1;
+        }
+        @keyframes textBurst {
+            0% { transform: scale(0.3); opacity: 0; }
+            20% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0; }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(212,175,55,0.2);
+            font-size: 0.7rem;
+            color: #888;
+        }
+
+        @media (max-width: 480px) {
+            .hero-banner { padding: 120px 7% 40px; }
+            .main-headline { font-size: 2rem; }
+            .dynamic-tagline { font-size: 0.9rem; padding: 5px 15px; }
+            .typewriter-text { font-size: 0.85rem; }
+            .dpad { grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(3, 50px); gap: 6px; }
+            .dir-btn { width: 50px; height: 50px; font-size: 1.3rem; }
+            .tool-btn { padding: 8px 5px; font-size: 0.7rem; }
+            nav { gap: 12px; }
+            .logo { font-size: 18px; }
+            .back-home-btn { padding: 5px 12px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== الهيدر الثابت مثل باقي الصفحات ===== -->
+<header>
+    <div class="logo">⚔️ سوق الفاتحون</div>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="resources.html">الموارد</a>
+        <a href="castles.html">القلاع</a>
+        <a href="killpoints.html">نقاط القتل</a>
+        <a href="support.html">الدعم</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i> السلة <span id="cartCountHeader" class="cart-count">0</span></a>
+    </nav>
+    
+</header>
+
+<div class="glow"></div>
+
+<!-- ===== البانر الجمالي المتحرك مع صورة خلفية animal-merge-banner.jpg ===== -->
+<div class="hero-banner">
+    <div class="hero-text-container">
+        <h1 class="main-headline">🐾 <span style="color:#ffcf7a;"> دمج الحيوانات </span></h1>
+        <div class="dynamic-tagline">
+            <span class="rotating-icons">
+                <i class="fas fa-paw"></i>
+                <i class="fas fa-dragon"></i>
+                <i class="fas fa-feather-alt"></i>
+                <i class="fas fa-fox"></i>
+            </span>
+            <span id="animatedText" class="typewriter-text">🐲 دمج واستراتيجية مع AI ذكي 🐲</span>
+        </div>
+        <p class="sub-text">لعبة دمج الحيوانات الممتعة مجاناً! استخدم الأسهم للتحريك، واتبع توصيات الذكاء الاصطناعي</p>
+        <div class="discount-badge">
+            <i class="fas fa-gift"></i>
+            <span>🎮 مجاني 100% - بدون إعلانات</span>
+            <i class="fas fa-robot"></i>
+        </div>
+    </div>
+</div>
+
+<div id="app">
+    <div class="ai-panel">
+        <div class="ai-oracle-label">⚡ سوق الفاتحون للذكاء الاصطناعي ⚡</div>
+        <div class="ai-body">
+            <div class="ai-arrow-box" id="ai-direction">?</div>
+            <div class="ai-details">
+                <div class="ai-status" id="ai-status">جاهز – اضغط تحليل</div>
+                <div class="confidence-track">
+                    <div class="confidence-fill" id="confidence-fill"></div>
+                </div>
+                <div class="confidence-label" id="confidence-label">الثقة: –</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="board" id="board"></div>
+    <div class="mode-bar" id="mode-bar"></div>
+
+    <div class="dpad">
+        <div></div>
+        <button class="dir-btn" data-dir="up">⬆</button>
+        <div></div>
+        <button class="dir-btn" data-dir="left">⬅</button>
+        <div class="dpad-center">✦</div>
+        <button class="dir-btn" data-dir="right">➡</button>
+        <div></div>
+        <button class="dir-btn" data-dir="down">⬇</button>
+        <div></div>
+    </div>
+
+    <div class="tool-bar">
+        <button class="tool-btn" id="btn-undo">↩ تراجع</button>
+        <button class="tool-btn" id="btn-edit-mode">✎ تعديل</button>
+        <button class="tool-btn" id="btn-clear">⊗ مسح</button>
+        <button class="tool-btn" id="btn-random">⚄ عشوائي</button>
+        <button class="tool-btn" id="btn-analyze">◎ تحليل</button>
+    </div>
+</div>
+
+<div class="footer">
+    <p>⚠️ استخدم الأسهم للتحريك | AI يوصي بأفضل حركة | اضغط على بلاطة لتعديلها</p>
+    <p style="margin-top: 8px;">جميع الحقوق محفوظة © الفاتحون العصر الذهبي 2026</p>
+</div>
+
+<!-- Modals -->
+<div class="modal-overlay hidden" id="spawn-overlay">
+    <div class="modal-box">
+        <div class="modal-title">⚡ إنبات وحش</div>
+        <div class="modal-hint">اختر المستوى (1–5)</div>
+        <div class="level-picker" id="spawn-picker"></div>
+        <button class="modal-cancel" id="spawn-cancel">✕ إلغاء</button>
+    </div>
+</div>
+
+<div class="modal-overlay hidden" id="edit-overlay">
+    <div class="modal-box">
+        <div class="modal-title">✎ تعديل البلاطة</div>
+        <div class="level-picker" id="edit-picker"></div>
+        <button class="modal-cancel" id="edit-cancel">✕ إلغاء</button>
+    </div>
+</div>
+
+<div class="merge-banner hidden" id="merge-banner">
+    <div class="merge-glow-ring"></div>
+    <div class="merge-title">✨ دمج أسطوري ✨</div>
+    <div class="merge-sub">روح المستوى ١١ صعدت!</div>
+</div>
+
+<script>
+    /* ================================================================
+       BEAST MERGE – All game logic with images
+       ================================================================ */
+
+    // تأثير الكتابة المتحركة للبانر
+    const bannerWords = ["🐲 دمج واستراتيجية مع AI ذكي 🐲", "🧠 ذكاء اصطناعي يوصي بأفضل حركة", "🎮 لعبة مجانية ممتعة", "⚔️ دمج الحيوانات لتكوين وحوش أقوى"];
+    let bannerIdx = 0, bannerCharIndex = 0, bannerIsDeleting = false;
+    const bannerTypeSpan = document.getElementById("animatedText");
+    
+    function bannerTypeEffect() {
+        if (!bannerTypeSpan) return;
+        let currentWord = bannerWords[bannerIdx];
+        if (bannerIsDeleting) {
+            bannerTypeSpan.innerHTML = currentWord.substring(0, bannerCharIndex-1);
+            bannerCharIndex--;
+        } else {
+            bannerTypeSpan.innerHTML = currentWord.substring(0, bannerCharIndex+1);
+            bannerCharIndex++;
+        }
+        if (!bannerIsDeleting && bannerCharIndex === currentWord.length) {
+            bannerIsDeleting = true;
+            setTimeout(bannerTypeEffect, 2500);
+            return;
+        }
+        if (bannerIsDeleting && bannerCharIndex === 0) {
+            bannerIsDeleting = false;
+            bannerIdx = (bannerIdx + 1) % bannerWords.length;
+            setTimeout(bannerTypeEffect, 400);
+            return;
+        }
+        setTimeout(bannerTypeEffect, bannerIsDeleting ? 60 : 100);
+    }
+    setTimeout(bannerTypeEffect, 500);
+
+    // أسماء الصور للحيوانات
+    const ANIMAL_IMAGES = {
+        1: 'assets/camel.png',
+        2: 'assets/eagle.png',
+        3: 'assets/leopard.png',
+        4: 'assets/lion.png',
+        5: 'assets/wolf.png',
+        6: 'assets/seahorse.png',
+        7: 'assets/horse.png',
+        8: 'assets/bear.png',
+        9: 'assets/elephant.png',
+        10: 'assets/bull.png',
+        11: 'assets/spirit.png'
+    };
+
+    const ANIMALS = [
+        null,
+        { name: 'جمل', img: ANIMAL_IMAGES[1], color: '#4caf50' },
+        { name: 'نسر', img: ANIMAL_IMAGES[2], color: '#00bcd4' },
+        { name: 'نمر', img: ANIMAL_IMAGES[3], color: '#2196f3' },
+        { name: 'أسد', img: ANIMAL_IMAGES[4], color: '#3f51b5' },
+        { name: 'ذئب', img: ANIMAL_IMAGES[5], color: '#9c27b0' },
+        { name: 'حصان البحر', img: ANIMAL_IMAGES[6], color: '#673ab7' },
+        { name: 'حصان', img: ANIMAL_IMAGES[7], color: '#ff8f00' },
+        { name: 'دب', img: ANIMAL_IMAGES[8], color: '#f4511e' },
+        { name: 'فيل', img: ANIMAL_IMAGES[9], color: '#e53935' },
+        { name: 'ثور', img: ANIMAL_IMAGES[10], color: '#c2185b' },
+        { name: 'روح', img: ANIMAL_IMAGES[11], color: '#ffd700' }
+    ];
+
+    function slideRowLeft(row) {
+        const tiles = row.filter(v => v !== 0);
+        const merged = [];
+        let i = 0;
+        while (i < tiles.length) {
+            if (i + 1 < tiles.length && tiles[i] === tiles[i + 1]) {
+                merged.push(tiles[i] + 1);
+                i += 2;
+            } else {
+                merged.push(tiles[i]);
+                i++;
+            }
+        }
+        while (merged.length < 4) merged.push(0);
+        return merged;
+    }
+
+    function applyMove(board, direction) {
+        const result = board.slice();
+        let changed = false;
+
+        if (direction === 'left' || direction === 'right') {
+            for (let r = 0; r < 4; r++) {
+                const row = result.slice(r * 4, r * 4 + 4);
+                const newRow = direction === 'left' ? slideRowLeft(row) : slideRowLeft([...row].reverse()).reverse();
+                for (let c = 0; c < 4; c++) {
+                    if (newRow[c] !== row[c]) changed = true;
+                    result[r * 4 + c] = newRow[c];
+                }
+            }
+        } else {
+            for (let c = 0; c < 4; c++) {
+                const col = [result[c], result[4 + c], result[8 + c], result[12 + c]];
+                const newCol = direction === 'up' ? slideRowLeft(col) : slideRowLeft([...col].reverse()).reverse();
+                for (let r = 0; r < 4; r++) {
+                    if (newCol[r] !== col[r]) changed = true;
+                    result[r * 4 + c] = newCol[r];
+                }
+            }
+        }
+
+        let level11Count = 0;
+        for (let i = 0; i < 16; i++) {
+            if (result[i] === 11) {
+                result[i] = 0;
+                level11Count++;
+                changed = true;
+            }
+        }
+
+        return { board: result, changed, level11Count };
+    }
+
+    function isGameOver(board) {
+        return ['left', 'right', 'up', 'down'].every(d => !applyMove(board, d).changed);
+    }
+
+    function generateRandomBoard() {
+        const b = new Array(16).fill(0);
+        const count = 4 + Math.floor(Math.random() * 5);
+        const positions = [...Array(16).keys()].sort(() => Math.random() - 0.5).slice(0, count);
+        positions.forEach(p => { b[p] = 1 + Math.floor(Math.random() * 6); });
+        return b;
+    }
+
+    // Game State
+    const state = {
+        board: new Array(16).fill(0),
+        mode: 'idle',
+        isEditMode: false,
+        spawnTile: -1,
+        editTile: -1,
+        history: [],
+        aiResult: null,
+        aiRunning: false
+    };
+
+    const MAX_HISTORY = 10;
+
+    function pushHistory() {
+        state.history.push(state.board.slice());
+        if (state.history.length > MAX_HISTORY) state.history.shift();
+    }
+
+    function undo() {
+        if (state.history.length === 0) return;
+        state.board = state.history.pop();
+        state.mode = 'idle';
+        renderBoard();
+        setModeBar('');
+        requestSolve();
+    }
+
+    function handleMove(direction) {
+        if (state.mode !== 'idle') return;
+        pushHistory();
+        const { board, changed, level11Count } = applyMove(state.board, direction);
+        if (!changed) {
+            state.history.pop();
+            return;
+        }
+        state.board = board;
+        if (level11Count > 0) showMergeBanner();
+
+        const empties = state.board.map((v, i) => v === 0 ? i : -1).filter(i => i >= 0);
+        if (empties.length > 0) {
+            state.mode = 'spawn';
+            state.aiResult = null;
+            setAIArrow('…', false);
+            setAIStatus('في انتظار وضع الوحش…');
+            setModeBar('⚡ وضع الإنبات – انقر على أي خلية فارغة لوضع وحش');
+            renderBoard();
+        } else {
+            renderBoard();
+            if (isGameOver(state.board)) {
+                setTimeout(() => alert('⚔ اللوحة مغلقة – لا توجد حركات متبقية!'), 80);
+            } else {
+                requestSolve();
+            }
+        }
+    }
+
+    function handleTileClick(index) {
+        if (state.mode === 'spawn') {
+            if (state.board[index] !== 0) return;
+            state.spawnTile = index;
+            openModal('spawn');
+        } else if (state.isEditMode) {
+            state.editTile = index;
+            openModal('edit');
+        }
+    }
+
+    function confirmSpawn(level) {
+        closeModal('spawn');
+        if (state.spawnTile < 0) return;
+        pushHistory();
+        state.board[state.spawnTile] = level;
+        state.spawnTile = -1;
+        state.mode = 'idle';
+        setModeBar('');
+        renderBoard();
+        if (isGameOver(state.board)) {
+            setTimeout(() => alert('⚔ اللوحة مغلقة!'), 80);
+        } else {
+            requestSolve();
+        }
+    }
+
+    function confirmEdit(level) {
+        closeModal('edit');
+        if (state.editTile < 0) return;
+        pushHistory();
+        if (level === 11) {
+            showMergeBanner();
+            state.board[state.editTile] = 0;
+        } else {
+            state.board[state.editTile] = level;
+        }
+        state.editTile = -1;
+        renderBoard();
+        requestSolve();
+    }
+
+    function clearBoard() {
+        if (!confirm('هل تريد مسح اللوحة والبداية من جديد؟')) return;
+        pushHistory();
+        state.board.fill(0);
+        state.mode = 'idle';
+        state.aiResult = null;
+        setModeBar('');
+        renderBoard();
+        setAIArrow('?', false);
+        setAIStatus('تم مسح اللوحة – جاهز للعبة جديدة');
+    }
+
+    function randomBoard() {
+        pushHistory();
+        state.board = generateRandomBoard();
+        state.mode = 'idle';
+        setModeBar('');
+        renderBoard();
+        requestSolve();
+    }
+
+    function toggleEditMode() {
+        state.isEditMode = !state.isEditMode;
+        document.getElementById('btn-edit-mode').classList.toggle('active', state.isEditMode);
+        setModeBar(state.isEditMode ? '✎ وضع التعديل – انقر على أي بلاطة لتحديد مستواها' : '');
+        renderBoard();
+    }
+
+    function analyzeBoard(board) {
+        let bestDir = null;
+        let bestScore = -Infinity;
+        const dirs = ['left', 'right', 'up', 'down'];
+        
+        for (const dir of dirs) {
+            const { board: newBoard, changed } = applyMove(board, dir);
+            if (!changed) continue;
+            
+            let emptyCount = newBoard.filter(v => v === 0).length;
+            let pairCount = 0;
+            for (let i = 0; i < 16; i++) {
+                if (newBoard[i] === 0) continue;
+                if (i % 4 < 3 && newBoard[i] === newBoard[i + 1]) pairCount++;
+                if (i < 12 && newBoard[i] === newBoard[i + 4]) pairCount++;
+            }
+            let score = emptyCount * 100 + pairCount * 200;
+            let maxVal = Math.max(...newBoard);
+            score += maxVal * 50;
+            
+            if (score > bestScore) {
+                bestScore = score;
+                bestDir = dir;
+            }
+        }
+        
+        const confidence = bestDir ? Math.min(95, 50 + Math.floor(bestScore / 50)) : 0;
+        return { direction: bestDir, confidence };
+    }
+
+    function requestSolve() {
+        if (state.aiRunning) return;
+        state.aiRunning = true;
+        setAIStatus('جاري التحليل…');
+        
+        setTimeout(() => {
+            const result = analyzeBoard(state.board);
+            state.aiResult = result;
+            state.aiRunning = false;
+            renderAIPanel(result);
+        }, 50);
+    }
+
+    function renderBoard() {
+        const boardEl = document.getElementById('board');
+        boardEl.innerHTML = '';
+        for (let i = 0; i < 16; i++) {
+            const val = state.board[i];
+            const tile = document.createElement('div');
+            tile.className = 'tile';
+            tile.setAttribute('data-level', val);
+            
+            if (state.mode === 'spawn' && val === 0) tile.classList.add('spawn-target');
+            if (state.isEditMode) tile.classList.add('edit-highlight');
+            
+            const img = document.createElement('img');
+            img.className = 'tile-img';
+            if (val > 0 && val <= 11 && ANIMALS[val]?.img) {
+                img.src = ANIMALS[val].img;
+                img.alt = ANIMALS[val]?.name || '';
+                img.style.display = 'block';
+                img.onerror = function() { this.style.display = 'none'; this.parentElement.querySelector('.animal-icon').style.display = 'flex'; };
+                tile.appendChild(img);
+            } else {
+                img.style.display = 'none';
+            }
+            
+            if (val > 0 && val <= 11) {
+                const iconSpan = document.createElement('span');
+                iconSpan.className = 'animal-icon';
+                iconSpan.style.fontSize = '2rem';
+                iconSpan.style.lineHeight = '1';
+                iconSpan.style.display = 'none';
+                const icons = ['', '🐪', '🦅', '🐆', '🦁', '🐺', '🐴', '🐎', '🐻', '🐘', '🐂', '👻'];
+                iconSpan.textContent = icons[val];
+                tile.appendChild(iconSpan);
+            } else {
+                const emptySpan = document.createElement('span');
+                emptySpan.style.fontSize = '1.5rem';
+                emptySpan.style.opacity = '0.3';
+                emptySpan.textContent = '❓';
+                tile.appendChild(emptySpan);
+            }
+            
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'tile-name';
+            nameSpan.style.display = 'none';
+            
+            const numSpan = document.createElement('span');
+            numSpan.className = 'tile-num';
+            numSpan.textContent = val > 0 ? val : '';
+            
+            tile.appendChild(nameSpan);
+            tile.appendChild(numSpan);
+            tile.addEventListener('click', (function(idx) { return function() { handleTileClick(idx); }; })(i));
+            boardEl.appendChild(tile);
+        }
+        highlightSuggestedBtn();
+    }
+
+    function highlightSuggestedBtn() {
+        document.querySelectorAll('.dir-btn').forEach(b => b.classList.remove('suggested'));
+        if (state.aiResult && state.aiResult.direction) {
+            const btn = document.querySelector(`.dir-btn[data-dir="${state.aiResult.direction}"]`);
+            if (btn) btn.classList.add('suggested');
+        }
+    }
+
+    function renderAIPanel(result) {
+        const arrows = { left: '⬅', right: '➡', up: '⬆', down: '⬇' };
+        const arrow = result.direction ? arrows[result.direction] : '✕';
+        setAIArrow(arrow, !!result.direction);
+        const conf = result.confidence || 0;
+        document.getElementById('confidence-fill').style.width = conf + '%';
+        document.getElementById('confidence-label').textContent = `الثقة: ${conf}٪`;
+        setAIStatus(result.direction ? `أفضل حركة: ${arrow} (ثقة ${conf}٪)` : 'لا توجد حركة صالحة');
+        highlightSuggestedBtn();
+    }
+
+    function setAIArrow(text, hasResult) {
+        const el = document.getElementById('ai-direction');
+        el.textContent = text;
+        el.classList.toggle('has-result', hasResult);
+    }
+
+    function setAIStatus(text) {
+        document.getElementById('ai-status').textContent = text;
+    }
+
+    function setModeBar(text) {
+        document.getElementById('mode-bar').textContent = text;
+    }
+
+    function showMergeBanner() {
+        const banner = document.getElementById('merge-banner');
+        banner.classList.remove('hidden');
+        setTimeout(() => banner.classList.add('hidden'), 1900);
+    }
+
+    function openModal(type) {
+        document.getElementById(type === 'spawn' ? 'spawn-overlay' : 'edit-overlay').classList.remove('hidden');
+    }
+
+    function closeModal(type) {
+        document.getElementById(type === 'spawn' ? 'spawn-overlay' : 'edit-overlay').classList.add('hidden');
+    }
+
+    function buildPicker(containerId, levels) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = '';
+        levels.forEach(lv => {
+            const btn = document.createElement('button');
+            btn.className = 'level-btn';
+            btn.dataset.level = lv;
+            if (lv === 0) {
+                btn.textContent = '✕';
+            } else {
+                const imgSrc = ANIMAL_IMAGES[lv] || '';
+                btn.innerHTML = `<img src="${imgSrc}" alt="${ANIMALS[lv]?.name}" onerror="this.style.display='none'; this.parentElement.querySelector('.fallback-icon').style.display='block'"><span class="fallback-icon" style="display:none; font-size:1.5rem;">${['', '🐪', '🦅', '🐆', '🦁', '🐺', '🐴', '🐎', '🐻', '🐘', '🐂', '👻'][lv]}</span><span class="lbnum">${lv}</span>`;
+                btn.style.background = `radial-gradient(circle at 38% 38%, #444, #222)`;
+            }
+            el.appendChild(btn);
+        });
+    }
+
+    const KEY_MAP = {
+        ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+        a: 'left', d: 'right', w: 'up', s: 'down'
+    };
+
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+        const count = cart.length;
+        const elements = document.querySelectorAll('#cartCountHeader, .cart-count');
+        elements.forEach(el => { if(el) el.textContent = count; });
+    }
+
+    function init() {
+        buildPicker('spawn-picker', [1, 2, 3, 4, 5]);
+        buildPicker('edit-picker', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+
+        document.getElementById('spawn-picker').addEventListener('click', e => {
+            const btn = e.target.closest('.level-btn');
+            if (btn) confirmSpawn(parseInt(btn.dataset.level));
+        });
+        document.getElementById('edit-picker').addEventListener('click', e => {
+            const btn = e.target.closest('.level-btn');
+            if (btn) confirmEdit(parseInt(btn.dataset.level));
+        });
+        document.getElementById('spawn-cancel').addEventListener('click', () => closeModal('spawn'));
+        document.getElementById('edit-cancel').addEventListener('click', () => closeModal('edit'));
+
+        document.querySelectorAll('.dir-btn').forEach(btn => {
+            btn.addEventListener('click', () => handleMove(btn.dataset.dir));
+        });
+
+        document.getElementById('btn-undo').addEventListener('click', undo);
+        document.getElementById('btn-edit-mode').addEventListener('click', toggleEditMode);
+        document.getElementById('btn-clear').addEventListener('click', clearBoard);
+        document.getElementById('btn-random').addEventListener('click', randomBoard);
+        document.getElementById('btn-analyze').addEventListener('click', requestSolve);
+
+        document.addEventListener('keydown', e => {
+            if (KEY_MAP[e.key]) {
+                e.preventDefault();
+                handleMove(KEY_MAP[e.key]);
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+                e.preventDefault();
+                undo();
+            }
+        });
+
+        state.board.fill(0);
+        renderBoard();
+        setAIStatus('جاهز – اضغط تحليل أو قم بتحريك');
+        updateCartCount();
+    }
+
+    init();
+</script>
+</body>
+</html>
